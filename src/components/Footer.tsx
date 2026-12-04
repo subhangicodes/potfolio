@@ -12,27 +12,27 @@ export default function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-5 text-sm text-gray-600 dark:text-gray-400">
-          <Link href="/projects" className="transition-colors hover:text-gray-900 dark:text-white">
+        <div className="flex flex-wrap items-center gap-5 text-sm text-gray-600 dark:text-gray-300">
+          <Link href="/projects" className="transition-colors hover:text-gray-900 dark:hover:text-white">
             Projects
           </Link>
-          <Link href="/experience" className="transition-colors hover:text-gray-900 dark:text-white">
+          <Link href="/experience" className="transition-colors hover:text-gray-900 dark:hover:text-white">
             Experience
           </Link>
-          <Link href="/contact" className="transition-colors hover:text-gray-900 dark:text-white">
+          <Link href="/contact" className="transition-colors hover:text-gray-900 dark:hover:text-white">
             Contact
           </Link>
           <a
             href={profile.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-indigo-600 dark:text-indigo-400"
+            className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             GitHub
           </a>
           <a
             href={`mailto:${profile.emailUser}@${profile.emailDomain}`}
-            className="transition-colors hover:text-indigo-600 dark:text-indigo-400"
+            className="transition-colors hover:text-indigo-600 dark:hover:text-indigo-400"
           >
             Email
           </a>
