@@ -29,9 +29,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark" suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-zinc-950 text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200`}
+        className={`${inter.variable} ${jetbrainsMono.variable} flex min-h-screen flex-col bg-gray-50 text-gray-900 antialiased transition-colors duration-200 selection:bg-indigo-500/30 selection:text-indigo-700 dark:bg-[#0B0F19] dark:text-white dark:selection:text-indigo-200`}
       >
         <Navbar />
         <main className="flex-1">{children}</main>

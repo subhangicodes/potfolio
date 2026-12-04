@@ -8,6 +8,8 @@ export interface ExperienceItem {
   role: string;
   company: string;
   location: string;
+  address?: string;
+  logo?: string;
   period: string;
   summary: string;
   responsibilities: string[];
@@ -17,13 +19,30 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  problem: string;
+  result?: string;
   category: string;
   role: string;
   technologies: string[];
   overview: string;
   contributions: string[];
   engineeringFocus: string;
+  githubUrl: string;
+  liveUrl?: string;
+  secondaryLiveUrl?: string;
+  image?: string;
+  secondaryImage?: string;
   featured?: boolean;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  score: string;
+  period: string;
+  address: string;
+  website?: string;
+  logo?: string;
 }
 
 export interface EngineeringHighlight {
@@ -33,17 +52,18 @@ export interface EngineeringHighlight {
 
 export const profile = {
   name: "Subhangi Burnwal",
-  title: "Associate Full Stack Developer",
+  title: "Full-Stack Developer, React/Next.js",
   tagline: "React.js • Next.js • Node.js • MongoDB",
   location: "Bengaluru, India",
-  email: "subhangiburnwal@gmail.com",
-  phone: "+91 7864035870",
-  github: "https://github.com/subhangicodes",
-  linkedin: "", // Add your LinkedIn profile URL
+  emailUser: process.env.NEXT_PUBLIC_EMAIL_USER || "subhangiburnwal",
+  emailDomain: process.env.NEXT_PUBLIC_EMAIL_DOMAIN || "gmail.com",
+  github: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+  linkedin: process.env.NEXT_PUBLIC_LINKEDIN_URL || "https://linkedin.com",
+  resumeUrl: "/experience",
   hero: {
     headline: "Building Digital Experiences. Engineering Real Solutions.",
     subheadline:
-      "I'm Subhangi Burnwal, an Associate Full Stack Developer who enjoys turning ideas into responsive, reliable, and user-friendly web applications.",
+      "I turn complex product workflows into fast, reliable, and user-friendly web applications.",
     description:
       "I work across frontend and backend development, building interfaces, integrating APIs, managing application data, and improving real-world product workflows using modern JavaScript technologies.",
     highlights: [
@@ -62,10 +82,27 @@ export const profile = {
       "I'm continuously improving my skills in JavaScript, React, backend development, problem-solving, and software engineering fundamentals.",
     ],
   },
-  education: {
-    degree: "Bachelor of Computer Applications (BCA)",
-    graduated: "2025",
-  },
+  education: [
+    {
+      degree: "Bachelor of Computer Applications (BCA)",
+      institution: "Presidency College, Bengaluru",
+      score: "91% (89.5% Cumulative)",
+      period: "2022 – 2025",
+      address:
+        "33/2D, 33/2C, Vinayakanagar, Hebbal Kempapura, Bengaluru, Karnataka 560024",
+      website: "https://www.presidencycollege.ac.in/",
+      logo: "/presidency-logo.png",
+    },
+    {
+      degree: "Higher Secondary (12th Grade - Commerce)",
+      institution: "Arya Kanya Uchcha Vidyalaya, Asansol",
+      score: "87%",
+      period: "2021 – 2022",
+      address:
+        "MXMV+2J2, East Aryakanya School, Post Office: Harjanpada, Ushagram, Asansol, West Bengal 713303",
+      logo: "/school-logo.jpg",
+    },
+  ] as EducationItem[],
   contact: {
     headline: "Have a project or opportunity in mind?",
     description:
@@ -118,6 +155,9 @@ export const experiences: ExperienceItem[] = [
     role: "Associate Full Stack Developer",
     company: "Liquidlab Infosystems",
     location: "Bengaluru, India",
+    address:
+      "2nd Floor, 2C/409, Chikka Banaswadi Rd, Pilla Reddy Nagar, OMBR Layout, Banaswadi, Bengaluru, Karnataka 560043",
+    logo: "/liquidlab-logo.png",
     period: "January 2026 – Present",
     summary:
       "Working on web applications and SaaS products across frontend and backend development.",
@@ -139,6 +179,8 @@ export const projects: Project[] = [
     slug: "eams",
     title: "EAMS — Employee Attendance & Management System",
     subtitle: "Unified SaaS platform for workforce operations",
+    problem: "Replaces fragmented spreadsheets with unified attendance, leave, and payroll workflows.",
+    result: "Admin & Super Admin RBAC + Excel payrun export",
     category: "SaaS / Full Stack Web Application",
     role: "Full Stack Developer",
     technologies: [
@@ -164,12 +206,17 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "This project involved connecting user-facing workflows with backend APIs and database operations. It provided practical experience in building business application features, handling role-based workflows, and working across frontend and backend layers.",
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_EAMS_URL || undefined,
+    image: "/projects/eams.jpg",
     featured: true,
   },
   {
     slug: "rag-ai-platform",
     title: "RAG AI Platform — Product Interface",
     subtitle: "Conversational AI product experience",
+    problem: "Makes Retrieval-Augmented Generation workflows intuitive through a clean chat UI.",
+    result: "Responsive AI product & chatbot interface",
     category: "AI Product / Frontend Development",
     role: "Frontend / UI Developer",
     technologies: ["React.js", "JavaScript", "Tailwind CSS", "Responsive UI"],
@@ -183,12 +230,16 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "My contribution to this project is focused on the frontend/UI layer. I have not represented backend RAG implementation, retrieval pipelines, embeddings, vector databases, or LLM orchestration as my work.",
-    featured: true,
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_RAG_URL || undefined,
+    image: "/projects/rag-ai.jpg",
+    featured: false,
   },
   {
     slug: "plp",
     title: "PLP — Learning Platform",
     subtitle: "Course designer, library, and interactive learning UI",
+    problem: "Organizes course creation, video learning, and quizzes in one cohesive interface.",
     category: "Learning / Web Application",
     role: "Frontend Development",
     technologies: ["React.js", "JavaScript", "CSS3", "Responsive Design"],
@@ -203,12 +254,19 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "Focused on building and refining learning-related interfaces and organizing user-facing product workflows.",
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_PLP_APP_URL || "https://app.cogniversity.ai",
+    secondaryLiveUrl: process.env.NEXT_PUBLIC_PLP_WEB_URL || "https://cogniversity.ai",
+    image: "/projects/cogniversity-app.jpg",
+    secondaryImage: "/projects/cogniversity-web.jpg",
     featured: true,
   },
   {
     slug: "liquidlab-corporate",
     title: "Liquidlab Corporate Website",
     subtitle: "Modern corporate web experience with scroll animations",
+    problem: "Presents company services and solutions with fast, scroll-driven storytelling.",
+    result: "GSAP ScrollTrigger & reusable UI sections",
     category: "Corporate Website",
     role: "Frontend Development",
     technologies: ["React.js", "Next.js", "JavaScript", "Tailwind CSS", "GSAP"],
@@ -223,12 +281,16 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "Focused on responsive design, visual storytelling, reusable frontend sections, and interactive website experiences.",
-    featured: true,
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_LIQUIDLAB_URL || "https://trial.liquidlab.in",
+    image: "/projects/liquidlab.jpg",
+    featured: false,
   },
   {
     slug: "parko",
     title: "Parko — Web & Admin Application",
     subtitle: "Admin dashboard and web application maintenance",
+    problem: "Supports local development, admin operations, and database backup/restoration.",
     category: "Web Application",
     role: "Development Contributions",
     technologies: ["React.js", "JavaScript", "Database Tools"],
@@ -242,12 +304,15 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "This entry intentionally describes confirmed project exposure without assigning unverified product features or claiming ownership of specific modules.",
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_PARKO_URL || undefined,
     featured: false,
   },
   {
     slug: "protm",
     title: "Protm — Web Application",
     subtitle: "Next.js & GraphQL frontend ecosystem",
+    problem: "Integrates GraphQL, Apollo Client, and Redux across a Next.js frontend.",
     category: "Web Application",
     role: "Development / Codebase Contributions",
     technologies: [
@@ -272,7 +337,10 @@ export const projects: Project[] = [
     ],
     engineeringFocus:
       "This entry reflects the technologies and codebase exposure identified during project work.",
-    featured: false,
+    githubUrl: process.env.NEXT_PUBLIC_GITHUB_URL || "https://github.com/subhangicodes",
+    liveUrl: process.env.NEXT_PUBLIC_PROTM_URL || "https://trial.protm.in",
+    image: "/projects/protm.jpg",
+    featured: true,
   },
 ];
 
