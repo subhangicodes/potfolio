@@ -40,11 +40,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full px-4 pt-4">
       <div
-        className={`relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full border px-5 py-2.5 transition-all duration-300 ${
-          scrolled
+        className={`relative mx-auto flex max-w-6xl items-center justify-between overflow-hidden rounded-full border px-5 py-2.5 transition-all duration-300 ${scrolled
             ? "border-indigo-500/25 bg-white/75 shadow-xl shadow-indigo-500/10 backdrop-blur-xl dark:border-white/15 dark:bg-[#0B0F19]/75"
             : "border-gray-200/80 bg-white/90 shadow-md shadow-black/5 backdrop-blur-md dark:border-white/10 dark:bg-[#0B0F19]/90"
-        }`}
+          }`}
       >
         {/* Subtle animated shimmer line on scroll */}
         {scrolled && (
@@ -57,11 +56,14 @@ export default function Navbar() {
         {/* Left: Brand */}
         <Link
           href="/"
-          className="text-base font-bold tracking-tight text-gray-900 transition-colors hover:text-indigo-500 dark:text-white dark:hover:text-indigo-400"
+          className="font-mono text-base font-bold tracking-tight text-gray-900 transition-colors hover:text-indigo-500 dark:text-white dark:hover:text-indigo-400"
         >
+          <span className="bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent">
+            &lt;
+          </span>
           Subhangi
           <span className="bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent">
-            .
+            /&gt;
           </span>
         </Link>
 
@@ -73,11 +75,10 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`relative py-1.5 text-sm font-medium transition-colors ${
-                  active
+                className={`relative py-1.5 text-sm font-medium transition-colors ${active
                     ? "bg-gradient-to-r from-indigo-500 to-pink-500 bg-clip-text text-transparent"
                     : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {link.label}
                 {active && (
@@ -205,11 +206,10 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
-                  isActive(link.href)
+                className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${isActive(link.href)
                     ? "bg-gradient-to-r from-indigo-500/15 to-pink-500/15 text-indigo-600 dark:text-indigo-300"
                     : "text-gray-600 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5 dark:hover:text-white"
-                }`}
+                  }`}
               >
                 {link.label}
               </Link>
